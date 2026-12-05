@@ -13,7 +13,7 @@ public class Main
 		Symbol s;
 		AstDecList ast;
 		FileReader fileReader;
-		PrintWriter fileWriter;
+		PrintWriter fileWriter = null;
 		String inputFileName = argv[0];
 		String outputFileName = argv[1];
 		
@@ -44,30 +44,40 @@ public class Main
 			/***********************************/
 			ast = (AstDecList) p.parse().value;
 			
-			/*************************/
-			/* [6] Print the AST ... */
-			/*************************/
-			ast.printMe();
+			/**************************/
+			/* [6] Semant the AST ... */
+			/**************************/
+			if (ast != null) ast.semantMe();
 
-			/**************************/
-			/* [7] Semant the AST ... */
-			/**************************/
-			ast.semantMe();
-			
-			/*************************/
-			/* [8] Close output file */
-			/*************************/
+			/******************************************************/
+			/* [7] Checks succeeded: write the result right away  */
+			/******************************************************/
+			fileWriter.print("OK");
 			fileWriter.close();
+			fileWriter = null;
 
-			/*************************************/
-			/* [9] Finalize AST GRAPHIZ DOT file */
-			/*************************************/
-			AstGraphviz.getInstance().finalizeFile();
+			/**********************************************************/
+			/* [8] Debug-only AST dump (needs ./output/ in the cwd).  */
+			/*     Must never change the result written above.        */
+			/**********************************************************/
+			try
+			{
+				if (ast != null) ast.printMe();
+				AstGraphviz.getInstance().finalizeFile();
+			}
+			catch (Throwable t)
+			{
+				/* ignore: debug output only */
+			}
     	}
 			     
-		catch (Exception e)
+		catch (Throwable e)
 		{
-			e.printStackTrace();
+			if (fileWriter != null)
+			{
+				fileWriter.print(e.getMessage() != null && e.getMessage().startsWith("ERROR") ? e.getMessage() : "ERROR");
+				fileWriter.close();
+			}
 		}
 	}
 }

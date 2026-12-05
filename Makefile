@@ -55,7 +55,7 @@ OUTPUT   = ${OUTPUT_DIR}/SemanticStatus.txt
 # TARGET #
 ##########
 all:
-	clear
+	@true
 	@echo "*******************************"
 	@echo "*                             *"
 	@echo "*                             *"
