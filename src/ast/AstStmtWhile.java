@@ -1,5 +1,8 @@
 package ast;
 
+import types.*;
+import symboltable.*;
+
 public class AstStmtWhile extends AstStmt
 {
 	public AstExp cond;
@@ -12,5 +15,23 @@ public class AstStmtWhile extends AstStmt
 	{
 		this.cond = cond;
 		this.body = body;
+	}
+
+	@Override
+	public Type semantMe()
+	{
+		if (cond == null || cond.semantMe() != TypeInt.getInstance())
+		{
+			throwError();
+		}
+
+		SymbolTable.getInstance().beginScope();
+		if (body != null)
+		{
+			body.semantMe();
+		}
+		SymbolTable.getInstance().endScope();
+
+		return null;
 	}
 }

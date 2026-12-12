@@ -1,5 +1,7 @@
 package ast;
 
+import types.*;
+
 public class AstStmtCall extends AstStmt
 {
 	/****************/
@@ -35,5 +37,15 @@ public class AstStmtCall extends AstStmt
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		AstGraphviz.getInstance().logEdge(serialNumber,callExp.serialNumber);
+	}
+
+	@Override
+	public Type semantMe()
+	{
+		if (callExp != null)
+		{
+			callExp.semantMe();
+		}
+		return null;
 	}
 }

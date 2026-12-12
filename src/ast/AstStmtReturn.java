@@ -1,5 +1,8 @@
 package ast;
 
+import types.*;
+import symboltable.*;
+
 public class AstStmtReturn extends AstStmt
 {
 	/****************/
@@ -46,5 +49,37 @@ public class AstStmtReturn extends AstStmt
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
 		if (exp != null) AstGraphviz.getInstance().logEdge(serialNumber,exp.serialNumber);
+	}
+
+	@Override
+	public Type semantMe()
+	{
+		Type expected = SymbolTable.getInstance().currentReturnType;
+		if (expected == null)
+		{
+			throwError();
+		}
+
+		if (expected == TypeVoid.getInstance())
+		{
+			if (exp != null)
+			{
+				throwError();
+			}
+			return null;
+		}
+
+		if (exp == null)
+		{
+			throwError();
+		}
+
+		Type actual = exp.semantMe();
+		if (!Type.canAssign(expected, actual))
+		{
+			throwError();
+		}
+
+		return null;
 	}
 }
