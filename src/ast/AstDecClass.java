@@ -60,34 +60,58 @@ public class AstDecClass extends AstDec
 		/****************************************/
 		/* PRINT Edges to AST GRAPHVIZ DOT file */
 		/****************************************/
-		AstGraphviz.getInstance().logEdge(serialNumber, dataMembers.serialNumber);
+		if (dataMembers != null)
+		{
+			AstGraphviz.getInstance().logEdge(serialNumber, dataMembers.serialNumber);
+		}
 	}
-	
+
+	@Override
 	public Type semantMe()
-	{	
-		/*************************/
-		/* [1] Begin Class Scope */
-		/*************************/
-		SymbolTable.getInstance().beginScope();
+	{
+		SymbolTable st = SymbolTable.getInstance();
 
-		/***************************/
-		/* [2] Semant Data Members */
-		/***************************/
-		TypeClass t = new TypeClass(null,name, dataMembers.semantMe());
+		/* [1] Class declarations are only allowed in the global scope */
+		if (!st.inGlobalScope())
+		{
+			throwError();
+		}
 
-		/*****************/
-		/* [3] End Scope */
-		/*****************/
-		SymbolTable.getInstance().endScope();
+		/* [2] Class name must not already exist in the global scope */
+		if (st.findInCurrentScope(name) != null)
+		{
+			throwError();
+		}
 
-		/************************************************/
-		/* [4] Enter the Class Type to the Symbol Table */
-		/************************************************/
-		SymbolTable.getInstance().enter(name,t);
+		/* [3] Resolve parent class if EXTENDS is present */
+		TypeClass parentClass = null;
+		if (parentName != null)
+		{
+			Type parentType = st.findType(parentName);
+			if (parentType == null || !(parentType instanceof TypeClass))
+			{
+				throwError();
+			}
+			parentClass = (TypeClass) parentType;
+		}
 
-		/*********************************************************/
-		/* [5] Return value is irrelevant for class declarations */
-		/*********************************************************/
-		return null;		
+		/* [4] Register TypeClass BEFORE analyzing body so self-references work */
+		TypeClass classType = new TypeClass(parentClass, name, null);
+		st.enterType(name, classType);
+
+		/* [5] Open class scope, analyze fields & methods, then restore context */
+		TypeClass prevClass = st.currentClass;
+		st.currentClass = classType;
+		st.beginScope();
+
+		if (body != null)
+		{
+			body.semantMe();
+		}
+
+		st.endScope();
+		st.currentClass = prevClass;
+
+		return null;
 	}
 }

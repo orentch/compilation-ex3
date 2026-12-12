@@ -74,4 +74,20 @@ public class TypeClass extends Type
 		}
 		return null;
 	}
+
+	public void addMember(Type member)
+	{
+		TypeList node = new TypeList(member, null);
+		if (dataMembers == null)
+		{
+			dataMembers = node;
+			return;
+		}
+		TypeList curr = dataMembers;
+		while (curr.tail != null)
+		{
+			curr = curr.tail;
+		}
+		curr.tail = node;
+	}
 }

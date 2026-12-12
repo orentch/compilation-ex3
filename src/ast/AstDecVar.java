@@ -59,35 +59,51 @@ public class AstDecVar extends AstDec
 
 	public Type semantMe()
 	{
-		Type t;
-	
-		/****************************/
-		/* [1] Check If Type exists */
-		/****************************/
-		t = SymbolTable.getInstance().find(type);
-		if (t == null)
+		SymbolTable st = SymbolTable.getInstance();
+		
+		if (st.findInCurrentScope(name) != null) 
 		{
-			System.out.format(">> ERROR [%d:%d] non existing type %s\n",2,2,type);
-			System.exit(0);
+			throwError();
 		}
 		
-		/**************************************/
-		/* [2] Check That Name does NOT exist */
-		/**************************************/
-		if (SymbolTable.getInstance().find(name) != null)
+		Type elemType = st.findType(type);
+		if (!Type.isValidVarType(elemType)) 
 		{
-			System.out.format(">> ERROR [%d:%d] variable %s already exists in scope\n",2,2,name);				
+			throwError();
 		}
 
-		/************************************************/
-		/* [3] Enter the Identifier to the Symbol Table */
-		/************************************************/
-		SymbolTable.getInstance().enter(name,t);
+		boolean inClassBody = st.currentClass != null && st.currentReturnType == null;
 
-		/************************************************************/
-		/* [4] Return value is irrelevant for variable declarations */
-		/************************************************************/
+		if (inClassBody)
+		{
+			if (st.currentClass.father != null)
+			{
+				if (st.currentClass.father.findMember(name) != null)
+				{
+					throwError();
+				}
+			}
+
+			if (initialValue != null)
+			{
+				if (!(initialValue instanceof AstExpInt || initialValue instanceof AstExpString || initialValue instanceof AstExpNil))
+				{
+    				throwError();
+				}
+			}
+		}
+		
+		Type initType = initialValue.semantMe();
+		if (!Type.canAssign(initType, initType))
+		{
+			throwError();
+		}
+
+		st.enter(name, initType);
+		if (inClassBody)
+		{
+			st.currentClass.addMember(new TypeClassVarDec(initType, name));
+		}
 		return null;		
-	}
-	
+	}	
 }
