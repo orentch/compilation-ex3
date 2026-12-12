@@ -290,4 +290,30 @@ public class SymbolTable
 		}
 		return instance;
 	}
+
+	public SymbolTableEntry findInMethodScope(String name)
+	{
+		if (name == null || scopeDepth < 2)
+		{
+			return null;
+		}
+		int depth = scopeDepth;
+		for (SymbolTableEntry e = top; e != null; e = e.prevtop)
+		{
+			if ("SCOPE-BOUNDARY".equals(e.name))
+			{
+				depth--;
+				if (depth < 2)
+				{
+					return null;
+				}
+				continue;
+			}
+			if (name.equals(e.name))
+			{
+				return e;
+			}
+		}
+		return null;
+	}
 }

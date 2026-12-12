@@ -2,6 +2,8 @@ package ast;
 
 import types.*;
 
+import symboltable.*;
+
 public class AstExpNew extends AstExp
 {
 	public String type;
@@ -14,8 +16,32 @@ public class AstExpNew extends AstExp
 		this.size = size;
 	}
 
+	@Override
 	public Type semantMe()
 	{
-		return null;
+		SymbolTable st = SymbolTable.getInstance();
+		Type t = st.findType(type);
+
+		if (size == null)
+		{
+			/* new T — only class types can be instantiated without [] */
+			if (t == null || !(t instanceof TypeClass))
+			{
+				throwError();
+			}
+			return t;
+		}
+		
+		/* new T[e] — T must be a valid non-void element type, size must be int */
+		if (!Type.isValidVarType(t))
+		{
+			throwError();
+		}
+		Type sizeType = size.semantMe();
+		if (sizeType != TypeInt.getInstance())
+		{
+			throwError();
+		}
+		return new TypeArray(null, t);
 	}
 }

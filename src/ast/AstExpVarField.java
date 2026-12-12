@@ -50,45 +50,22 @@ public class AstExpVarField extends AstExpVar
 		if (var  != null) AstGraphviz.getInstance().logEdge(serialNumber,var.serialNumber);
 	}
 
+	@Override
 	public Type semantMe()
 	{
-		Type t = null;
-		TypeClass tc = null;
-		
-		/******************************/
-		/* [1] Recursively semant var */
-		/******************************/
-		if (var != null) t = var.semantMe();
-		
-		/*********************************/
-		/* [2] Make sure type is a class */
-		/*********************************/
-		if (t.isClass() == false)
+		Type t = (var != null) ? var.semantMe() : null;
+		if (t == null || !(t instanceof TypeClass))
 		{
-			System.out.format(">> ERROR [%d:%d] access %s field of a non-class variable\n",6,6,fieldName);
-			System.exit(0);
+			throwError();
 		}
-		else
+
+		TypeClass tc = (TypeClass) t;
+		Type member = tc.findMember(fieldName);
+		if (member == null || !(member instanceof TypeClassVarDec))
 		{
-			tc = (TypeClass) t;
+			throwError();
 		}
-		
-		/************************************/
-		/* [3] Look for fiedlName inside tc */
-		/************************************/
-		for (TypeList it = tc.dataMembers; it != null; it=it.tail)
-		{
-			if (it.head.name == fieldName)
-			{
-				return it.head;
-			}
-		}
-		
-		/*********************************************/
-		/* [4] fieldName does not exist in class var */
-		/*********************************************/
-		System.out.format(">> ERROR [%d:%d] field %s does not exist in class\n",6,6,fieldName);							
-		System.exit(0);
-		return null;
+
+		return ((TypeClassVarDec) member).t;
 	}
 }

@@ -9,8 +9,9 @@ public class AstExpNil extends AstExp
 		serialNumber = AstNodeSerialNumber.getFresh();
 	}
 
+	@Override
 	public Type semantMe()
 	{
-		return null;
+		return TypeVoid.getInstance();
 	}
 }

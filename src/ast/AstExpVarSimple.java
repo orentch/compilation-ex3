@@ -8,7 +8,7 @@ public class AstExpVarSimple extends AstExpVar
 	/************************/
 	/* simple variable name */
 	/************************/
-	public String name;
+	public String name;	
 	
 	/******************/
 	/* CONSTRUCTOR(S) */
@@ -42,8 +42,42 @@ public class AstExpVarSimple extends AstExpVar
 			String.format("SIMPLE\nVAR\n(%s)",name));
 	}
 
+	@Override
 	public Type semantMe()
 	{
-		return SymbolTable.getInstance().find(name);
+		SymbolTable st = SymbolTable.getInstance();
+
+		if (st.currentClass != null)
+		{
+			/* [1] Method parameters & local block variables */
+			SymbolTableEntry local = st.findInMethodScope(name);
+			if (local != null)
+			{
+				if (local.isType || local.type == null || local.type instanceof TypeFunction)
+				{
+					throwError();
+				}
+				return local.type;
+			}
+
+			/* [2] Own or inherited class members */
+			Type member = st.currentClass.findMember(name);
+			if (member != null)
+			{
+				if (!(member instanceof TypeClassVarDec))
+				{
+					throwError();
+				}
+				return ((TypeClassVarDec) member).t;
+			}
+		}
+
+		/* [3] Global (or outer non-class) variable lookup */
+		Type t = st.findValue(name);
+		if (t == null || t instanceof TypeFunction)
+		{
+			throwError();
+		}
+		return t;
 	}
 }

@@ -7,6 +7,10 @@ public class AstExpBinop extends AstExp
 	int op;
 	public AstExp left;
 	public AstExp right;
+
+	public static final int OP_PLUS = 0;
+	public static final int OP_DIV = 3;
+	public static final int OP_EQ = 6;
 	
 	/******************/
 	/* CONSTRUCTOR(S) */
@@ -73,18 +77,56 @@ public class AstExpBinop extends AstExp
 
 	public Type semantMe()
 	{
-		Type t1 = null;
-		Type t2 = null;
+		if (left  == null || right == null)
+		{
+			throwError();
+		}
 		
-		if (left  != null) t1 = left.semantMe();
-		if (right != null) t2 = right.semantMe();
+		Type leftType = left.semantMe();
+		Type rightType = right.semantMe();
+
+		if (op == OP_PLUS)
+		{
+			if ((leftType == TypeInt.getInstance()) && (rightType == TypeInt.getInstance()))
+			{
+				return TypeInt.getInstance();
+			}
+
+			if ((leftType == TypeString.getInstance()) && (rightType == TypeString.getInstance()))
+			{
+				return TypeString.getInstance();
+			}
+			throwError();
+		}
+
+		if (op == OP_EQ)
+		{
+			if (!Type.canCompareEq(leftType, rightType))
+			{
+				throwError();
+			}
+			return TypeInt.getInstance();
+		}
+
+		if (op == OP_DIV)
+		{
+			if (leftType != TypeInt.getInstance() || rightType != TypeInt.getInstance())
+			{
+				throwError();
+			}
+			if (right instanceof AstExpInt && ((AstExpInt) right).value == 0)
+			{
+				throwError();
+			}
+			return TypeInt.getInstance();
+		}
 		
-		if ((t1 == TypeInt.getInstance()) && (t2 == TypeInt.getInstance()))
+		if (leftType == TypeInt.getInstance() && rightType == TypeInt.getInstance())
 		{
 			return TypeInt.getInstance();
 		}
-		System.exit(0);
+
+		throwError();
 		return null;
 	}
-
 }
