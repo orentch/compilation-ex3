@@ -102,22 +102,22 @@ terminal TYPE_VOID;
 /* NON TERMINALS */
 /*****************/
 non terminal AstDecList program;
-non terminal Object declarations;
-non terminal Object dec;
-non terminal Object type;
-non terminal Object varDec;
-non terminal Object funcDec;
-non terminal Object parametersOpt;
-non terminal Object parameters;
-non terminal Object classDec;
-non terminal Object classFields;
-non terminal Object cField;
-non terminal Object arrayTypedef;
+non terminal AstDecList declarations;
+non terminal AstDec dec;
+non terminal String type;
+non terminal AstDecVar varDec;
+non terminal AstDecFunc funcDec;
+non terminal AstTypeNameList parametersOpt;
+non terminal AstTypeNameList parameters;
+non terminal AstDecClass classDec;
+non terminal AstDecList classFields;
+non terminal AstDec cField;
+non terminal AstDecArrayTypedef arrayTypedef;
 non terminal AstExp exp;
-non terminal Object newExp;
-non terminal Object callExp;
-non terminal Object argumentsOpt;
-non terminal Object arguments;
+non terminal AstExpNew newExp;
+non terminal AstExpCall callExp;
+non terminal AstExpList argumentsOpt;
+non terminal AstExpList arguments;
 non terminal AstExpVar var;
 non terminal AstStmt stmt;
 non terminal AstStmtList stmtList;
@@ -145,102 +145,135 @@ start with program;
 /* DERIVATION RULES */
 /********************/
 
-/* program root: create tree node */
-program ::= declarations {: RESULT = new AstDecList(null, null); :};
+/* program root */
+program ::= declarations:d {: RESULT = d; :};
 
 /* one or more declarations */
-declarations ::= dec | dec declarations;
+declarations ::= dec:d                  {: RESULT = new AstDecList(d, null); :}
+             |   dec:d declarations:l   {: RESULT = new AstDecList(d, l); :}
+             ;
 
 /* declaration types */
-dec ::= varDec | funcDec | classDec | arrayTypedef;
+dec ::= varDec:v        {: RESULT = v; :}
+    |   funcDec:f       {: RESULT = f; :}
+    |   classDec:c      {: RESULT = c; :}
+    |   arrayTypedef:a  {: RESULT = a; :}
+    ;
 
-/* "some data type" helper nonterminal */
-type ::= TYPE_INT | TYPE_STRING | TYPE_VOID | ID;
+/* data type */
+type ::= TYPE_INT       {: RESULT = "int"; :}
+     |   TYPE_STRING    {: RESULT = "string"; :}
+     |   TYPE_VOID      {: RESULT = "void"; :}
+     |   ID:name        {: RESULT = name; :}
+     ;
 
-/* variable declaration - either with or without value assignment  */
-varDec ::=	type ID SEMICOLON
-		| 	type ID ASSIGN exp SEMICOLON
-		| 	type ID ASSIGN newExp SEMICOLON
-		;
+/* variable declaration */
+varDec ::= type:t ID:name SEMICOLON
+           {: RESULT = AstNode.atLine(new AstDecVar(t, name, null), nameleft + 1); :}
+       |   type:t ID:name ASSIGN exp:e SEMICOLON
+           {: RESULT = AstNode.atLine(new AstDecVar(t, name, e), nameleft + 1); :}
+       |   type:t ID:name ASSIGN newExp:ne SEMICOLON
+           {: RESULT = AstNode.atLine(new AstDecVar(t, name, ne), nameleft + 1); :}
+       ;
 
-/************* function declarations *************/
-/* function declaration logic: include optional parameters. */
-funcDec ::= type ID LPAREN parametersOpt RPAREN LBRACE stmtList RBRACE;
+/* function declaration */
+funcDec ::= type:t ID:name LPAREN parametersOpt:params RPAREN LBRACE stmtList:body RBRACE
+            {: RESULT = AstNode.atLine(new AstDecFunc(t, name, params, body), nameleft + 1); :}
+            ;
 
-/* empty or parameters */
-parametersOpt ::= 	/* empty */
-				| 	parameters
-				;
+parametersOpt ::= /* empty */   {: RESULT = null; :}
+              |   parameters:p  {: RESULT = p; :}
+              ;
 
-/* recursion to allow one or more, separaed by comma */
-parameters ::= 	type ID
-			| 	parameters COMMA type ID
-			;
-
-classDec ::= 	CLASS ID LBRACE classFields RBRACE
-		   	| 	CLASS ID EXTENDS ID LBRACE classFields RBRACE
-		   	;
-
-classFields ::= cField
-			| 	classFields cField
-			;
-
-cField ::= 	varDec
-		| 	funcDec
-		;
-
-arrayTypedef ::= ARRAY ID EQ type LBRACK RBRACK SEMICOLON;
-
-var	::=	ID:name								{: RESULT = new AstExpVarSimple(name);       :}
-	| 	var:v DOT ID:fieldName				{: RESULT = new AstExpVarField(v,fieldName); :}
-	| 	var:v LBRACK exp:e RBRACK			{: RESULT = new AstExpVarSubscript(v,e);     :}
-	;
-
-stmtList ::= stmt:s               {: RESULT = new AstStmtList(s, null); :}
-           | stmt:s stmtList:l    {: RESULT = new AstStmtList(s, l); :}
+/* right-recursive so parameter order matches source order */
+parameters ::= type:t ID:name
+               {: RESULT = new AstTypeNameList(AstNode.atLine(new AstTypeName(t, name), nameleft + 1), null); :}
+           |   type:t ID:name COMMA parameters:p
+               {: RESULT = new AstTypeNameList(AstNode.atLine(new AstTypeName(t, name), nameleft + 1), p); :}
            ;
 
-stmt ::= 	varDec {: RESULT = null; :}
-		| 	var:v ASSIGN exp:e SEMICOLON 		{: RESULT = new AstStmtAssign(v, e); :}
-		| 	var:v ASSIGN newExp SEMICOLON 		{: RESULT = null; :}
-		| 	RETURN SEMICOLON 					{: RESULT = null; :}
-		| 	RETURN exp SEMICOLON 				{: RESULT = null; :}
-		| 	IF LPAREN exp:cond RPAREN LBRACE stmtList:body RBRACE 					{: RESULT = new AstStmtIf(cond, body); :}
-		| 	IF LPAREN exp RPAREN LBRACE stmtList RBRACE ELSE LBRACE stmtList RBRACE {: RESULT = null; :}
-		| 	WHILE LPAREN exp:cond RPAREN LBRACE stmtList:body RBRACE 				{: RESULT = new AstStmtWhile(cond, body); :}
-		| 	callExp SEMICOLON 					{: RESULT = null; :}
-		;
+/* class declaration */
+classDec ::= CLASS ID:name LBRACE classFields:fields RBRACE
+             {: RESULT = AstNode.atLine(new AstDecClass(name, null, fields), nameleft + 1); :}
+         |   CLASS ID:name EXTENDS ID:parent LBRACE classFields:fields RBRACE
+             {: RESULT = AstNode.atLine(new AstDecClass(name, parent, fields), nameleft + 1); :}
+         ;
 
-exp ::=	var:v					{: RESULT = v; :}
-	| 	LPAREN exp:e RPAREN 	{: RESULT = e; :}
-	| 	exp:e1 PLUS exp:e2 		{: RESULT = new AstExpBinop(e1, e2, 0); :}
-	| 	exp:e1 MINUS exp:e2		{: RESULT = new AstExpBinop(e1, e2, 1); :}
-	| 	exp:e1 TIMES exp:e2		{: RESULT = new AstExpBinop(e1, e2, 2); :}
-	| 	exp:e1 DIVIDE exp:e2 	{: RESULT = new AstExpBinop(e1, e2, 3); :}
-	| 	exp:e1 LT exp:e2 		{: RESULT = new AstExpBinop(e1, e2, 4); :}
-	| 	exp:e1 GT exp:e2 		{: RESULT = new AstExpBinop(e1, e2, 5); :}
-	| 	exp:e1 EQ exp:e2 		{: RESULT = new AstExpBinop(e1, e2, 6); :}
-	| 	exp:e1 AND exp:e2 		{: RESULT = new AstExpBinop(e1, e2, 7); :}
-	| 	exp:e1 OR exp:e2 		{: RESULT = new AstExpBinop(e1, e2, 8); :}
-	| 	callExp 				{: RESULT = null; :}
-	| 	INT:i 					{: RESULT = new AstExpInt(i); :}
-	| 	MINUS INT:i 			{: RESULT = new AstExpInt(-i); :}
-	| 	NIL 					{: RESULT = null; :}
-	| 	STRING 					{: RESULT = null; :}
-	;
+/* right-recursive so class member order matches source order */
+classFields ::= cField:f                {: RESULT = new AstDecList(f, null); :}
+            |   cField:f classFields:l  {: RESULT = new AstDecList(f, l); :}
+            ;
 
-newExp ::= 	NEW type
-		| 	NEW type LBRACK exp RBRACK
-		;
+cField ::= varDec:v     {: RESULT = v; :}
+       |   funcDec:f    {: RESULT = f; :}
+       ;
 
-callExp ::=	ID LPAREN argumentsOpt RPAREN
-		| 	var DOT ID LPAREN argumentsOpt RPAREN
-		;
+arrayTypedef ::= ARRAY ID:name EQ type:t LBRACK RBRACK SEMICOLON
+                 {: RESULT = AstNode.atLine(new AstDecArrayTypedef(name, t), nameleft + 1); :}
+                 ;
 
-argumentsOpt ::=	/* empty */
-			  	| 	arguments
-			   	;
+var ::= ID:name                     {: RESULT = AstNode.atLine(new AstExpVarSimple(name), nameleft + 1); :}
+    |   var:v DOT ID:fieldName      {: RESULT = AstNode.atLine(new AstExpVarField(v, fieldName), fieldNameleft + 1); :}
+    |   var:v LBRACK:lb exp:e RBRACK {: RESULT = AstNode.atLine(new AstExpVarSubscript(v, e), lbleft + 1); :}
+    ;
 
-arguments ::= 	exp
-			| 	arguments COMMA exp
-			;
+stmtList ::= stmt:s             {: RESULT = new AstStmtList(s, null); :}
+         |   stmt:s stmtList:l  {: RESULT = new AstStmtList(s, l); :}
+         ;
+
+stmt ::= varDec:vd
+         {: RESULT = AstNode.atLine(new AstStmtDecVar(vd), vd.line); :}
+     |   var:v ASSIGN:a exp:e SEMICOLON
+         {: RESULT = AstNode.atLine(new AstStmtAssign(v, e), aleft + 1); :}
+     |   var:v ASSIGN:a newExp:ne SEMICOLON
+         {: RESULT = AstNode.atLine(new AstStmtAssign(v, ne), aleft + 1); :}
+     |   RETURN:r SEMICOLON
+         {: RESULT = AstNode.atLine(new AstStmtReturn(null), rleft + 1); :}
+     |   RETURN:r exp:e SEMICOLON
+         {: RESULT = AstNode.atLine(new AstStmtReturn(e), rleft + 1); :}
+     |   IF:i LPAREN exp:cond RPAREN LBRACE stmtList:body RBRACE
+         {: RESULT = AstNode.atLine(new AstStmtIf(cond, body), ileft + 1); :}
+     |   IF:i LPAREN exp:cond RPAREN LBRACE stmtList:body RBRACE ELSE LBRACE stmtList:elseBody RBRACE
+         {: RESULT = AstNode.atLine(new AstStmtIf(cond, body, elseBody), ileft + 1); :}
+     |   WHILE:w LPAREN exp:cond RPAREN LBRACE stmtList:body RBRACE
+         {: RESULT = AstNode.atLine(new AstStmtWhile(cond, body), wleft + 1); :}
+     |   callExp:c SEMICOLON
+         {: RESULT = AstNode.atLine(new AstStmtCall(c), c.line); :}
+     ;
+
+exp ::= var:v                       {: RESULT = v; :}
+    |   LPAREN exp:e RPAREN         {: RESULT = e; :}
+    |   exp:e1 PLUS:op exp:e2       {: RESULT = AstNode.atLine(new AstExpBinop(e1, e2, 0), opleft + 1); :}
+    |   exp:e1 MINUS:op exp:e2      {: RESULT = AstNode.atLine(new AstExpBinop(e1, e2, 1), opleft + 1); :}
+    |   exp:e1 TIMES:op exp:e2      {: RESULT = AstNode.atLine(new AstExpBinop(e1, e2, 2), opleft + 1); :}
+    |   exp:e1 DIVIDE:op exp:e2     {: RESULT = AstNode.atLine(new AstExpBinop(e1, e2, 3), opleft + 1); :}
+    |   exp:e1 LT:op exp:e2         {: RESULT = AstNode.atLine(new AstExpBinop(e1, e2, 4), opleft + 1); :}
+    |   exp:e1 GT:op exp:e2         {: RESULT = AstNode.atLine(new AstExpBinop(e1, e2, 5), opleft + 1); :}
+    |   exp:e1 EQ:op exp:e2         {: RESULT = AstNode.atLine(new AstExpBinop(e1, e2, 6), opleft + 1); :}
+    |   exp:e1 AND:op exp:e2        {: RESULT = AstNode.atLine(new AstExpBinop(e1, e2, 7), opleft + 1); :}
+    |   exp:e1 OR:op exp:e2         {: RESULT = AstNode.atLine(new AstExpBinop(e1, e2, 8), opleft + 1); :}
+    |   callExp:c                   {: RESULT = c; :}
+    |   INT:i                       {: RESULT = AstNode.atLine(new AstExpInt(i), ileft + 1); :}
+    |   MINUS:m INT:i               {: RESULT = AstNode.atLine(new AstExpInt(-i), mleft + 1); :}
+    |   NIL:n                       {: RESULT = AstNode.atLine(new AstExpNil(), nleft + 1); :}
+    |   STRING:s                    {: RESULT = AstNode.atLine(new AstExpString(s), sleft + 1); :}
+    ;
+
+newExp ::= NEW:n type:t                     {: RESULT = AstNode.atLine(new AstExpNew(t, null), nleft + 1); :}
+       |   NEW:n type:t LBRACK exp:e RBRACK {: RESULT = AstNode.atLine(new AstExpNew(t, e), nleft + 1); :}
+       ;
+
+callExp ::= ID:funcName LPAREN argumentsOpt:args RPAREN
+            {: RESULT = AstNode.atLine(new AstExpCall(null, funcName, args), funcNameleft + 1); :}
+        |   var:v DOT ID:funcName LPAREN argumentsOpt:args RPAREN
+            {: RESULT = AstNode.atLine(new AstExpCall(v, funcName, args), funcNameleft + 1); :}
+        ;
+
+argumentsOpt ::= /* empty */    {: RESULT = null; :}
+             |   arguments:a    {: RESULT = a; :}
+             ;
+
+/* right-recursive so argument order matches source order */
+arguments ::= exp:e                     {: RESULT = new AstExpList(e, null); :}
+          |   exp:e COMMA arguments:a   {: RESULT = new AstExpList(e, a); :}
+          ;

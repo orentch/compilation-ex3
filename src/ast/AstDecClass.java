@@ -14,7 +14,9 @@ public class AstDecClass extends AstDec
 	/* DATA MEMBERS */
 	/****************/
 	public AstTypeNameList dataMembers;
-	
+	public String parentName;
+	public AstDecList body;
+
 	/******************/
 	/* CONSTRUCTOR(S) */
 	/******************/
@@ -29,6 +31,14 @@ public class AstDecClass extends AstDec
 		this.dataMembers = dataMembers;
 	}
 
+	public AstDecClass(String name, String parentName, AstDecList body)
+	{
+		serialNumber = AstNodeSerialNumber.getFresh();
+		this.name = name;
+		this.parentName = parentName;
+		this.body = body;
+	}
+		
 	/*********************************************************/
 	/* The printing message for a class declaration AST node */
 	/*********************************************************/

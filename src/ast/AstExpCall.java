@@ -7,6 +7,7 @@ public class AstExpCall extends AstExp
 	/****************/
 	public String funcName;
 	public AstExpList params;
+	public AstExpVar var;
 
 	/******************/
 	/* CONSTRUCTOR(S) */
@@ -18,6 +19,14 @@ public class AstExpCall extends AstExp
 		/******************************/
 		serialNumber = AstNodeSerialNumber.getFresh();
 
+		this.funcName = funcName;
+		this.params = params;
+	}
+
+	public AstExpCall(AstExpVar var, String funcName, AstExpList params)
+	{
+		serialNumber = AstNodeSerialNumber.getFresh();
+		this.var = var;
 		this.funcName = funcName;
 		this.params = params;
 	}

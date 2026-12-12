@@ -29,4 +29,11 @@ public abstract class AstNode
 	{
 		System.out.print("AST NODE UNKNOWN\n");
 	}
+
+	public static <T extends AstNode> T atLine(T node, int line)
+	{
+		if (node != null) 
+			node.line = line;
+		return node;
+	}
 }
