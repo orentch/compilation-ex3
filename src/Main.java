@@ -57,6 +57,7 @@ public class Main
 		}
 		catch (Throwable e)
 		{
+			e.printStackTrace();
 			if (fileWriter != null)
 			{
 				fileWriter.print(e.getMessage() != null && e.getMessage().startsWith("ERROR") ? e.getMessage() : "ERROR");

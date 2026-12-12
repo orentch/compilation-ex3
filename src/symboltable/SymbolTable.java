@@ -70,6 +70,7 @@ public class SymbolTable
 		/* [3] Prepare a new symbol table entry with name, type, next and prevtop */
 		/**************************************************************************/
 		SymbolTableEntry e = new SymbolTableEntry(name,t,hashValue,next,top, topIndex++);
+		e.isType = isType;
 
 		/**********************************************/
 		/* [4] Update the top of the symbol table ... */

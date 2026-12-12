@@ -57,17 +57,18 @@ public class AstDecVar extends AstDec
 			
 	}
 
+	@Override
 	public Type semantMe()
 	{
 		SymbolTable st = SymbolTable.getInstance();
-		
-		if (st.findInCurrentScope(name) != null) 
+
+		if (st.findInCurrentScope(name) != null)
 		{
 			throwError();
 		}
-		
+
 		Type elemType = st.findType(type);
-		if (!Type.isValidVarType(elemType)) 
+		if (!Type.isValidVarType(elemType))
 		{
 			throwError();
 		}
@@ -76,34 +77,35 @@ public class AstDecVar extends AstDec
 
 		if (inClassBody)
 		{
-			if (st.currentClass.father != null)
+			if (st.currentClass.father != null && st.currentClass.father.findMember(name) != null)
 			{
-				if (st.currentClass.father.findMember(name) != null)
-				{
-					throwError();
-				}
+				throwError();
 			}
 
-			if (initialValue != null)
+			if (initialValue != null &&
+				!(initialValue instanceof AstExpInt ||
+				  initialValue instanceof AstExpString ||
+				  initialValue instanceof AstExpNil))
 			{
-				if (!(initialValue instanceof AstExpInt || initialValue instanceof AstExpString || initialValue instanceof AstExpNil))
-				{
-    				throwError();
-				}
+				throwError();
 			}
 		}
-		
-		Type initType = initialValue.semantMe();
-		if (!Type.canAssign(initType, initType))
+
+		if (initialValue != null)
 		{
-			throwError();
+			Type initType = initialValue.semantMe();
+			if (!Type.canAssign(elemType, initType))
+			{
+				throwError();
+			}
 		}
 
-		st.enter(name, initType);
+		st.enter(name, elemType);
 		if (inClassBody)
 		{
-			st.currentClass.addMember(new TypeClassVarDec(initType, name));
+			st.currentClass.addMember(new TypeClassVarDec(elemType, name));
 		}
-		return null;		
-	}	
+
+		return null;
+	}
 }

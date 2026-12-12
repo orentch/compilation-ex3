@@ -12,6 +12,6 @@ public class AstExpNil extends AstExp
 	@Override
 	public Type semantMe()
 	{
-		return TypeVoid.getInstance();
+		return TypeNil.getInstance();
 	}
 }

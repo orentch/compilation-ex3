@@ -38,7 +38,7 @@ public abstract class Type
 		}
 		if (source instanceof TypeNil)
 		{
-			return target.isClass() || target.isArray();
+			return target instanceof TypeClass || target instanceof TypeArray;
 		}
 		if (target instanceof TypeArray && source instanceof TypeArray)
 		{
@@ -73,11 +73,11 @@ public abstract class Type
 		{
 			return t1 == t2;
 		}
-		if (t1 instanceof TypeNil && (t2.isClass() || t2.isArray()))
+		if (t1 instanceof TypeNil && (t2 instanceof TypeClass || t2 instanceof TypeArray))
 		{
 			return true;
 		}
-		if (t2 instanceof TypeNil && (t1.isClass() || t1.isArray()))
+		if (t2 instanceof TypeNil && (t1 instanceof TypeClass || t1 instanceof TypeArray))
 		{
 			return true;
 		}
