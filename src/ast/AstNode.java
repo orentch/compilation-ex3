@@ -8,6 +8,19 @@ public abstract class AstNode
 	/* a graphviz dot format of the AST ...    */
 	/*******************************************/
 	public int serialNumber;
+
+	/***********************************************/
+	/* Source line number for semantic error reporting */
+	/***********************************************/
+	public int line;
+
+	/***********************************************/
+	/* Helper to abort with ERROR(<line>)          */
+	/***********************************************/
+	protected void throwError()
+	{
+		throw new RuntimeException("ERROR(" + line + ")");
+	}
 	
 	/***********************************************/
 	/* The default message for an unknown AST node */

@@ -1,4 +1,3 @@
-   
 import java.io.*;
 import java.io.PrintWriter;
 import java_cup.runtime.Symbol;
@@ -55,22 +54,7 @@ public class Main
 			fileWriter.print("OK");
 			fileWriter.close();
 			fileWriter = null;
-
-			/**********************************************************/
-			/* [8] Debug-only AST dump (needs ./output/ in the cwd).  */
-			/*     Must never change the result written above.        */
-			/**********************************************************/
-			try
-			{
-				if (ast != null) ast.printMe();
-				AstGraphviz.getInstance().finalizeFile();
-			}
-			catch (Throwable t)
-			{
-				/* ignore: debug output only */
-			}
-    	}
-			     
+		}
 		catch (Throwable e)
 		{
 			if (fileWriter != null)
@@ -81,5 +65,3 @@ public class Main
 		}
 	}
 }
-
-

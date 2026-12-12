@@ -16,7 +16,12 @@ parser code
 	
 	public void report_error(String message, Object info)
 	{
-    throw new RuntimeException("ERROR(" + lexer.getLine() + ")");
+		throw new RuntimeException("ERROR");
+	}
+
+	public void syntax_error(Symbol cur_token)
+	{
+		throw new RuntimeException("ERROR");
 	}
 :}
 
