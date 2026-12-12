@@ -23,4 +23,55 @@ public class TypeClass extends Type
 		this.father = father;
 		this.dataMembers = dataMembers;
 	}
+
+	@Override
+	public boolean isClass()
+	{
+		return true;
+	}
+
+	public boolean isSubclassOf(TypeClass other)
+	{
+		if (other == null)
+		{
+			return false;
+		}
+		for (TypeClass curr = this; curr != null; curr = curr.father)
+		{
+			if (curr == other || (curr.name != null && curr.name.equals(other.name)))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public Type findMemberInCurrentClass(String memberName)
+	{
+		if (memberName == null)
+		{
+			return null;
+		}
+		for (TypeList it = dataMembers; it != null; it = it.tail)
+		{
+			if (it.head != null && memberName.equals(it.head.name))
+			{
+				return it.head;
+			}
+		}
+		return null;
+	}
+
+	public Type findMember(String memberName)
+	{
+		for (TypeClass curr = this; curr != null; curr = curr.father)
+		{
+			Type member = curr.findMemberInCurrentClass(memberName);
+			if (member != null)
+			{
+				return member;
+			}
+		}
+		return null;
+	}
 }
