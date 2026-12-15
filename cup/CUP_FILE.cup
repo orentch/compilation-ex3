@@ -14,14 +14,16 @@ parser code
 		this.lexer = lexer;
 	}
 	
+	/* A syntax error is reported as ERROR(line), where line is the line of */
+	/* the first token that cannot be parsed (Symbol.left is 0-based).     */
 	public void report_error(String message, Object info)
 	{
-		throw new RuntimeException("ERROR");
+		throw new RuntimeException("ERROR(" + lexer.getLine() + ")");
 	}
 
 	public void syntax_error(Symbol cur_token)
 	{
-		throw new RuntimeException("ERROR");
+		throw new RuntimeException("ERROR(" + (cur_token.left + 1) + ")");
 	}
 :}
 
@@ -38,21 +40,7 @@ scan with
 	{
 		throw new RuntimeException("ERROR");
 	}
-	//System.out.print(s.sym);
-	System.out.print("[");
-	System.out.print(lexer.getLine());
-	System.out.print(":");
-	System.out.print(lexer.getTokenStartPosition());
-	System.out.print("] ");
-	System.out.print(TokenNames.terminalNames[s.sym]);
-	if (s.value != null)
-	{
-		System.out.print("( ");
-		System.out.print(s.value);
-		System.out.print(" )");
-	}
-	System.out.print("\n");
-	return s; 
+	return s;
 :};
 
 /*************/

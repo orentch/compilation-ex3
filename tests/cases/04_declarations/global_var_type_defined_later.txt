@@ -1,0 +1,3 @@
+int x;
+A a;
+class A { int f; }

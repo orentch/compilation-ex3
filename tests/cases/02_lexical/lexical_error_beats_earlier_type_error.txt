@@ -1,0 +1,6 @@
+void main()
+{
+    string s := 5;
+    int x := 1;
+}
+int y := 1 # 2;

@@ -1,0 +1,6 @@
+array IA = int[];
+class A
+{
+    IA data;
+    void init() { data := new int[-4]; }
+}

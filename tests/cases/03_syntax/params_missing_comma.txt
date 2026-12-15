@@ -1,0 +1,2 @@
+int x;
+void f(int a int b) { PrintInt(a); }

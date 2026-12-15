@@ -1,0 +1,23 @@
+class Father { int i; }
+class Son extends Father { int j; }
+array IA = int[];
+array IB = int[];
+array SA = string[];
+array FA = Father[];
+array SonA = Son[];
+array IAA = IA[];
+
+void main()
+{
+    IA ia := new int[5];
+    IB ib := new int[5];
+    SA sa := new string[5];
+    FA fa := new Father[5];
+    SonA sona := new Son[5];
+    IAA m := new IA[5];
+    Father f := new Father;
+    Son s := new Son;
+    int n := 3;
+    string str := "a";
+    m := new IB[3];
+}

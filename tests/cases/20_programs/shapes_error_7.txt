@@ -1,0 +1,60 @@
+class Shape
+{
+    string name;
+    int area() { return 0; }
+    string describe() { return name; }
+}
+class Rect extends Shape
+{
+    int w;
+    int h;
+    int area() { return w * h; }
+}
+class Square extends Rect
+{
+    void setSide(int s) { w := s; h := s; }
+}
+class Circle extends Shape
+{
+    int r;
+    int area() { return 3 * r * r; }
+}
+array Shapes = Shape[];
+int totalArea(Shapes arr, int n)
+{
+    int i := 0;
+    int sum := 0;
+    while (i < n)
+    {
+        if (arr[i] = nil)
+        {
+            PrintString("empty");
+        }
+        else
+        {
+            sum := sum + arr[i].area();
+        }
+        i := i + 1;
+    }
+    return sum;
+}
+void main()
+{
+    Shapes arr := new Shape[3];
+    Square sq := new Square;
+    sq.setSide(4);
+    sq.name := "square";
+    Circle c := new Circle;
+    c.r := 2;
+    arr[0] := sq;
+    arr[1] := c;
+    arr[2] := nil;
+    PrintInt(totalArea(arr, 3));
+    PrintString(arr[0].describe());
+    Rect r := sq;
+    Shape s := r;
+    if (c = sq)
+    {
+        PrintString("same");
+    }
+}

@@ -1,0 +1,5 @@
+int x;
+Nope f(int a)
+{
+    return nil;
+}

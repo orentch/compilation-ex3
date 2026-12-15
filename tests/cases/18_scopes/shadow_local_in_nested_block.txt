@@ -1,0 +1,10 @@
+void f()
+{
+    int x := 1;
+    if (1)
+    {
+        string x := "a";
+        x := x + "b";
+    }
+    x := x + 1;
+}

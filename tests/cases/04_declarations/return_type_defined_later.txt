@@ -1,0 +1,3 @@
+int x;
+A f() { return nil; }
+class A { int f; }

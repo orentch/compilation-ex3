@@ -42,4 +42,10 @@ public class AstExpInt extends AstExp
 	{
 		return TypeInt.getInstance();
 	}
+
+	@Override
+	public Integer constValue()
+	{
+		return value;
+	}
 }

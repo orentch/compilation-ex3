@@ -1,0 +1,6 @@
+void main()
+{
+    int x := 1;
+    string s := "a";
+    int If := 1; int CLASS := 2; int Nil := 3; int WHILE := If + CLASS + Nil;
+}

@@ -1,0 +1,1 @@
+void main() { PrintString("a"); PrintString(""); PrintString("a" + "b"); }

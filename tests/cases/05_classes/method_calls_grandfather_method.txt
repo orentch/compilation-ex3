@@ -1,0 +1,6 @@
+class G { int get() { return 1; } }
+class F extends G { int y; }
+class S extends F
+{
+    int f() { return get() + y; }
+}

@@ -1,0 +1,2 @@
+class A { int x; }
+void f() { string x := "ok"; PrintString(x); }

@@ -1,0 +1,2 @@
+int x;
+void PrintString(string s) { return; }

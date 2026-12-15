@@ -1,0 +1,2 @@
+void f() { return; }
+class f { int x; }

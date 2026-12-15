@@ -1,0 +1,6 @@
+string x := "global";
+class Father { int x; }
+class Son extends Father
+{
+    void f() { x := 5; }
+}

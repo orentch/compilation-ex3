@@ -1,0 +1,7 @@
+string name := "g";
+void f()
+{
+    int name := 3;
+    name := name + 1;
+}
+void g() { name := name + "x"; }

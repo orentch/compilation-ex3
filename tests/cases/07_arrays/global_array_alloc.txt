@@ -1,0 +1,3 @@
+array IA = int[];
+IA g := new int[10];
+int first := g[0];

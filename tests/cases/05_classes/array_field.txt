@@ -1,0 +1,7 @@
+array IA = int[];
+class A
+{
+    IA data;
+    int first() { return data[0]; }
+    void init(int n) { data := new int[n]; }
+}

@@ -1,0 +1,14 @@
+class A { int x; }
+array IA = int[];
+int ri() { return 1; }
+string rs() { return "s"; }
+void rv() { return; }
+
+        void main()
+        {
+            int i := 1;
+            string s := "a";
+            A a := new A;
+            IA arr := new int[2];
+            while (s = s) { i := 2; }
+        }

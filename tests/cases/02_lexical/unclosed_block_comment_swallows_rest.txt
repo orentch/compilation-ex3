@@ -1,0 +1,6 @@
+void main()
+{
+    PrintInt(1);
+}
+/* never closed
+void f() { PrintInt(2); }

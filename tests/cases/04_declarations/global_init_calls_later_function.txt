@@ -1,0 +1,3 @@
+int x;
+int a := f();
+int f() { return 7; }

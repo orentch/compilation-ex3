@@ -1,0 +1,11 @@
+class A
+{
+    int x;
+    void f()
+    {
+        if (x) { int t := 1; }
+        string t := "a";
+        PrintString(t);
+    }
+    void g() { x := 2; }
+}

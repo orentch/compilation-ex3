@@ -1,0 +1,2 @@
+class Father { Father f() { return nil; } }
+class Son extends Father { Son f() { return nil; } }

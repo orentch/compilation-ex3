@@ -1,0 +1,6 @@
+int x := 1;
+class A
+{
+    string x;
+    void f() { x := 5; }
+}

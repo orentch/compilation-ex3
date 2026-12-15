@@ -1,0 +1,32 @@
+class Father
+{
+    int i;
+    string name;
+    int getI() { return i; }
+    string getName() { return name; }
+    void setI(int v) { i := v; }
+}
+class Son extends Father
+{
+    int j;
+    Son next;
+    int sum(int a, int b) { return a + b + i + j; }
+}
+class GrandSon extends Son
+{
+    string k;
+}
+class Other { int i; }
+array IA = int[];
+
+void main()
+{
+    Father f := new Father;
+    Son s := new Son;
+    GrandSon g := new GrandSon;
+    Other o := new Other;
+    IA arr := new int[3];
+    int x := 0;
+    string str := "a";
+    x := f.sum(1, 2);
+}

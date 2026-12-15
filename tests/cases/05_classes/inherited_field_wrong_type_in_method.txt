@@ -1,0 +1,5 @@
+class Father { int x; }
+class Son extends Father
+{
+    void f() { x := "s"; }
+}

@@ -1,0 +1,2 @@
+array IA = int[];
+IA g := new int[0];

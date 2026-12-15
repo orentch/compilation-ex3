@@ -1,0 +1,2 @@
+class Father { void f() { PrintInt(1); } }
+class Son extends Father { void f() { PrintInt(2); } }

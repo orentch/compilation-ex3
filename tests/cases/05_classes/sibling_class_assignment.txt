@@ -1,0 +1,8 @@
+class Animal { int x; }
+class Dog extends Animal { int d; }
+class Cat extends Animal { int c; }
+void main()
+{
+    Dog d := new Dog;
+    Cat c := d;
+}

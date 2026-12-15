@@ -1,0 +1,7 @@
+void f()
+{
+    int x := 1;
+    int y := x + 1;
+    string s := "a";
+    string t := s + s;
+}

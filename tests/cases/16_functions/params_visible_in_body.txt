@@ -1,0 +1,5 @@
+int f(int a, string b, int c)
+{
+    PrintString(b);
+    return a + c;
+}

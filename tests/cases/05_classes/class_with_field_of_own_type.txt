@@ -1,0 +1,13 @@
+class Node
+{
+    int v;
+    Node next;
+    Node prev := nil;
+}
+void main()
+{
+    Node n := new Node;
+    n.next := new Node;
+    n.next.prev := n;
+    n.next.next := n.next.prev;
+}

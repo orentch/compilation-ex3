@@ -1,0 +1,12 @@
+class Father { int i; }
+class Son extends Father { int j; }
+array IA = int[];
+array IB = int[];
+array SA = string[];
+array FA = Father[];
+array SonA = Son[];
+array IAA = IA[];
+
+IA make(int n) { IA a := new int[n]; return a; }
+IA copy(IA a) { return a; }
+IB other() { IB b := nil; return b; }

@@ -1,0 +1,5 @@
+int g() { return 1; }
+void main()
+{
+    string g := "x"; int y := g();
+}

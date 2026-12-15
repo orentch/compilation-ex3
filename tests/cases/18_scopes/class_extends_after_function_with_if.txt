@@ -1,0 +1,4 @@
+class A { int x; }
+void f() { if (1) { PrintInt(1); } }
+class B extends A { int y; }
+void g() { B b := new B; b.x := 1; b.y := 2; }

@@ -1,0 +1,2 @@
+void f() { return; }
+void g(f p) { return; }

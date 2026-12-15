@@ -1,0 +1,5 @@
+void f()
+{
+    if (1) { PrintInt(1); }
+}
+array IA = int[];

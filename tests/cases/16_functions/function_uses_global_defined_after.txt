@@ -1,0 +1,6 @@
+int f()
+{
+    int x := 1;
+    return g + x;
+}
+int g := 3;

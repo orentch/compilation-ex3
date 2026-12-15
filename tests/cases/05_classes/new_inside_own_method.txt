@@ -1,0 +1,5 @@
+class A
+{
+    int v;
+    A clone() { A a := new A; a.v := v; return a; }
+}

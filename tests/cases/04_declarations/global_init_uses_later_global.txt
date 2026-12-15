@@ -1,0 +1,3 @@
+int a := 5;
+int b := c + 1;
+int c := 3;

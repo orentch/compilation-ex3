@@ -1,0 +1,6 @@
+void main()
+{
+    int y := 1;
+    B b := nil;
+}
+class B { int x; }

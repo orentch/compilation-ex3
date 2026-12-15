@@ -1,0 +1,4 @@
+int f() { return 7; }
+int a := f();
+string g(int n) { return "s"; }
+string b := g(a);

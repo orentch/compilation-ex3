@@ -1,0 +1,11 @@
+// leading comment
+
+/* block
+   comment
+   over several lines */
+
+
+int x := 1;
+// another
+
+string s := x;

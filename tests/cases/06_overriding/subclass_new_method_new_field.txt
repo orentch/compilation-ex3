@@ -1,0 +1,11 @@
+class Father { int x; int f() { return x; } }
+class Son extends Father
+{
+    int y;
+    int g() { return f() + y + x; }
+}
+void main()
+{
+    Son s := new Son;
+    PrintInt(s.g() + s.f() + s.x + s.y);
+}

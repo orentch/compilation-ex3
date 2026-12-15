@@ -1,0 +1,32 @@
+int counter := 0;
+string label := "global";
+class Counter
+{
+    int counter;
+    string label := "member";
+    void inc()
+    {
+        counter := counter + 1;
+        label := label + "x";
+    }
+    void reset()
+    {
+        string counter := "shadow";
+        PrintInt(counter);
+    }
+}
+void bump()
+{
+    counter := counter + 1;
+    if (counter > 10)
+    {
+        string counter := "big";
+        PrintString(counter);
+        while (1)
+        {
+            int counter := 5;
+            PrintInt(counter);
+        }
+    }
+    PrintInt(counter);
+}

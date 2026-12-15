@@ -1,0 +1,2 @@
+void f() { return; }
+class A extends f { int y; }

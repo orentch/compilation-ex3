@@ -1,0 +1,9 @@
+class Animal { string sound() { return "x"; } }
+class Dog extends Animal { string sound() { return "woof"; } }
+class Cat extends Animal { string sound() { return "meow"; } }
+void main()
+{
+    Animal a := new Dog;
+    a := new Cat;
+    PrintString(a.sound());
+}

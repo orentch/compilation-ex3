@@ -1,0 +1,6 @@
+int foo() { return 1; }
+class A
+{
+    void g() { int s := foo(); }
+    string foo() { return "a"; }
+}

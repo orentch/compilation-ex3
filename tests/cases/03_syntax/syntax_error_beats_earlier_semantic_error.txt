@@ -1,0 +1,7 @@
+void main()
+{
+    undefinedVar := 5;
+    int x := 1;
+    int y := 2;
+    x := 1 +;
+}

@@ -1,0 +1,7 @@
+class A { int x; }
+void main()
+{
+    A a := new A;
+    PrintInt(a.x);
+    PrintInt(a);
+}

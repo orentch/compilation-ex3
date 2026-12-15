@@ -87,8 +87,6 @@ public class AstStmtIf extends AstStmt
 		/*****************/
 		/* [3] End Scope */
 		/*****************/
-		SymbolTable.getInstance().beginScope();
-		
 		SymbolTable.getInstance().endScope();
 
 		if (elseBody != null)

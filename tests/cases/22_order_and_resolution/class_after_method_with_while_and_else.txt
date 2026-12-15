@@ -1,0 +1,7 @@
+class A
+{
+    int x;
+    void f() { while (x) { if (x) { x := 1; } else { x := 0; } } }
+}
+class B extends A { int y; void g() { x := y; } }
+array BA = B[];

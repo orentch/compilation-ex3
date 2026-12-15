@@ -1,0 +1,46 @@
+class Father { int i; }
+class Son extends Father { int j; }
+class GrandSon extends Son { int k; }
+class Other { int o; }
+array IntArr = int[];
+array IntArr2 = int[];
+array FatherArr = Father[];
+array SonArr = Son[];
+array StrArr = string[];
+class Holder
+{
+    int fint; string fstring; Father fFather; Son fSon; GrandSon fGrandSon; Other fOther;
+    IntArr fIntArr; IntArr2 fIntArr2; FatherArr fFatherArr; SonArr fSonArr; StrArr fStrArr;
+}
+void v() { return; }
+int ri() { return 1; }
+string rs() { return "a"; }
+Father rf() { return nil; }
+Son rso() { return nil; }
+void takeint(int p) { return; }
+void takestring(string p) { return; }
+void takeFather(Father p) { return; }
+void takeSon(Son p) { return; }
+void takeGrandSon(GrandSon p) { return; }
+void takeOther(Other p) { return; }
+void takeIntArr(IntArr p) { return; }
+void takeIntArr2(IntArr2 p) { return; }
+void takeFatherArr(FatherArr p) { return; }
+void takeSonArr(SonArr p) { return; }
+void takeStrArr(StrArr p) { return; }
+void test()
+{
+    int i := 1;
+    string s := "s";
+    Father f := nil;
+    Son so := nil;
+    GrandSon g := nil;
+    Other o := nil;
+    IntArr ia := nil;
+    IntArr2 ib := nil;
+    FatherArr fa := nil;
+    SonArr sa := nil;
+    StrArr sta := nil;
+    Holder h := new Holder;
+    ia := nil;
+}

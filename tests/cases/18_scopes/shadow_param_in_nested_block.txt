@@ -1,0 +1,9 @@
+void f(int p)
+{
+    if (p)
+    {
+        string p := "s";
+        PrintString(p);
+    }
+    PrintInt(p);
+}

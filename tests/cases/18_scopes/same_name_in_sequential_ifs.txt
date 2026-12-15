@@ -1,0 +1,7 @@
+void f()
+{
+    if (1) { int x := 1; }
+    if (1) { string x := "a"; PrintString(x); }
+    while (1) { int x := 3; }
+    while (1) { string x := "b"; }
+}

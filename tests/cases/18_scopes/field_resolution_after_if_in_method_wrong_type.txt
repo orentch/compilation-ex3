@@ -1,0 +1,9 @@
+class A
+{
+    int x;
+    void f()
+    {
+        if (1) { string x := "inner"; }
+        x := "outer";
+    }
+}

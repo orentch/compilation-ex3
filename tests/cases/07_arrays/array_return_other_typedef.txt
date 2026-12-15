@@ -1,0 +1,10 @@
+class Father { int i; }
+class Son extends Father { int j; }
+array IA = int[];
+array IB = int[];
+array SA = string[];
+array FA = Father[];
+array SonA = Son[];
+array IAA = IA[];
+
+IA make() { IB b := new int[3]; return b; }

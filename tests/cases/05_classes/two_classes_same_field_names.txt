@@ -1,0 +1,9 @@
+class A { int x; string s; int f() { return x; } }
+class B { string x; int s; string f() { return x; } }
+void main()
+{
+    A a := new A;
+    B b := new B;
+    int i := a.x + b.s;
+    string t := b.x + a.s + b.f();
+}

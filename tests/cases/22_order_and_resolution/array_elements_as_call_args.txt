@@ -1,0 +1,15 @@
+class Father { int i; }
+array IA = int[];
+array SA = string[];
+array FA = Father[];
+int take(Father f, int i, string s) { return i; }
+void main()
+{
+    IA ia := new int[2];
+    SA sa := new string[2];
+    FA fa := new Father[2];
+    PrintInt(ia[0]);
+    PrintString(sa[1]);
+    int r := take(fa[0], ia[1], sa[0]);
+    r := take(fa[0], sa[0], sa[0]);
+}

@@ -1,0 +1,6 @@
+void f() { int secret := 1; }
+void g()
+{
+    int x := 1;
+    x := secret;
+}

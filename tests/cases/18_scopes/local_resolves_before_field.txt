@@ -1,0 +1,9 @@
+class A
+{
+    int x;
+    void f()
+    {
+        string x := "local";
+        x := x + "y";
+    }
+}

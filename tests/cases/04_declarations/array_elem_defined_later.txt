@@ -1,0 +1,3 @@
+int x;
+array AA = A[];
+class A { int f; }

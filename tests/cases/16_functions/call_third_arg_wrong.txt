@@ -1,0 +1,5 @@
+int f(int a, string b, int c) { return a; }
+void main()
+{
+    int x := f(1, "b", "c");
+}

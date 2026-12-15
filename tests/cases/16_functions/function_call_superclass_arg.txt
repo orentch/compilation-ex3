@@ -1,0 +1,8 @@
+class Father { int x; }
+class Son extends Father { int y; }
+int f(Son b) { return b.y; }
+void main()
+{
+    Father fa := new Father;
+    int r := f(fa);
+}

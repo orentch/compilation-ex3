@@ -1,0 +1,11 @@
+void f(int a)
+{
+    while (a)
+    {
+        if (a > 2) { if (a > 3) { PrintInt(a); } else { a := 0; } }
+        a := a - 1;
+    }
+}
+class A { int y; }
+A obj := new A;
+void g() { PrintInt(obj.y); }

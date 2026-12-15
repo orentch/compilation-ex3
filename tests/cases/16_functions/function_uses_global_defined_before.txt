@@ -1,0 +1,2 @@
+int g := 3;
+int f() { return g + 1; }

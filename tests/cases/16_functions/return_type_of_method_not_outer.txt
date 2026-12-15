@@ -1,0 +1,5 @@
+class A
+{
+    string name() { return "a"; }
+    int num() { return name(); }
+}

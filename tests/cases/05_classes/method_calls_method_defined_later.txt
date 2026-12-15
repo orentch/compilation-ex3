@@ -1,0 +1,5 @@
+class A
+{
+    int g() { return f() + 1; }
+    int f() { return 1; }
+}

@@ -1,0 +1,3 @@
+class A { int v; }
+A obj := new A;
+int x := obj.v;

@@ -1,0 +1,3 @@
+class A { int a; }
+class B { int b; }
+class C extends A, B { int c; }

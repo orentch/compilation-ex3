@@ -1,0 +1,8 @@
+void main()
+{
+    string s := 5;
+}
+void other()
+{
+    PrintInt(1) PrintInt(2);
+}

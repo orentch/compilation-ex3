@@ -1,0 +1,9 @@
+class A
+{
+    int member;
+}
+void main()
+{
+    int x := 1;
+    x := member;
+}

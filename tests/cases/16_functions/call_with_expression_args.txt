@@ -1,0 +1,6 @@
+int f(int a, string b, int c) { return a; }
+void main()
+{
+    string s := "q";
+    int x := f(1 + 2 * 3, s + "b" + s, f(1, "a", 2));
+}

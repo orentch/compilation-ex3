@@ -1,0 +1,4 @@
+/* ( ) [ ] { } ? ! + - * / . ;
+   letters ABC xyz and digits 0123456789 */
+int x := 1;
+int y := "q";

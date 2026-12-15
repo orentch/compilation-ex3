@@ -1,0 +1,5 @@
+int a := 5;
+int b := a + 1;
+string s := "x";
+string t := s + s;
+int c := a * b - 3;

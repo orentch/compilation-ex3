@@ -9,9 +9,34 @@ public class AstExpBinop extends AstExp
 	public AstExp right;
 
 	public static final int OP_PLUS = 0;
+	public static final int OP_MINUS = 1;
+	public static final int OP_TIMES = 2;
 	public static final int OP_DIV = 3;
 	public static final int OP_EQ = 6;
-	
+
+	/*****************************************************/
+	/* Fold +, -, *, / over constant int operands so that */
+	/* e.g. new int[1-1] and x/(2-2) are caught as well. */
+	/*****************************************************/
+	@Override
+	public Integer constValue()
+	{
+		Integer l = left.constValue();
+		Integer r = right.constValue();
+		if (l == null || r == null)
+		{
+			return null;
+		}
+		switch (op)
+		{
+			case OP_PLUS:  return l + r;
+			case OP_MINUS: return l - r;
+			case OP_TIMES: return l * r;
+			case OP_DIV:   return (r == 0) ? null : l / r;
+			default:       return null;
+		}
+	}
+
 	/******************/
 	/* CONSTRUCTOR(S) */
 	/******************/
@@ -114,7 +139,8 @@ public class AstExpBinop extends AstExp
 			{
 				throwError();
 			}
-			if (right instanceof AstExpInt && ((AstExpInt) right).value == 0)
+			Integer divisor = right.constValue();
+			if (divisor != null && divisor == 0)
 			{
 				throwError();
 			}

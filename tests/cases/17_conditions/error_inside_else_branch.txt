@@ -1,0 +1,18 @@
+class A { int x; }
+array IA = int[];
+int ri() { return 1; }
+string rs() { return "s"; }
+void rv() { return; }
+
+void main()
+{
+    int i := 1;
+    if (i)
+    {
+        i := 2;
+    }
+    else
+    {
+        i := "x";
+    }
+}

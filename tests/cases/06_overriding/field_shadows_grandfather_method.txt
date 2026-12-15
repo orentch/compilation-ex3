@@ -1,0 +1,6 @@
+class G { void f() { return; } }
+class F extends G { int y; }
+class S extends F
+{
+    string f;
+}

@@ -1,0 +1,16 @@
+class Father { int x; string s; }
+class Son extends Father
+{
+    int f(int n)
+    {
+        while (n > 0)
+        {
+            if (n > 5) { string x := "big"; s := s + x; }
+            else { int s := 3; x := x + s; }
+            n := n - 1;
+        }
+        x := x + 1;
+        s := s + "done";
+        return x;
+    }
+}

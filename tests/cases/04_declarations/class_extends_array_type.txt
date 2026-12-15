@@ -1,0 +1,2 @@
+array IA = int[];
+class A extends IA { int y; }

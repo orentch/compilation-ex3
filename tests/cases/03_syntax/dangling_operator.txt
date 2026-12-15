@@ -1,0 +1,11 @@
+class A { int f; int m() { return 1; } }
+array IA = int[];
+int g(int a) { return a; }
+void main()
+{
+    int x := 1;
+    int y := 2;
+    A a := new A;
+    IA arr := new int[3];
+    x := 1 +;
+}

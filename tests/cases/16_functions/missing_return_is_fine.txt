@@ -1,0 +1,8 @@
+int f(int x)
+{
+    if (x = 7)
+    {
+        return 1;
+    }
+}
+string g() { PrintInt(1); }

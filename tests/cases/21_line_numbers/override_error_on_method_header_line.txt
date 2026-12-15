@@ -1,0 +1,9 @@
+class A { int f(int a) { return a; } }
+class B extends A
+{
+    int b;
+    string f(int a)
+    {
+        return "s";
+    }
+}

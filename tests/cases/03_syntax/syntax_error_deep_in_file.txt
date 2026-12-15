@@ -1,0 +1,25 @@
+class Node
+{
+    int value;
+    Node next;
+}
+int len(Node n)
+{
+    int count := 0;
+    while (n = nil)
+    {
+        count := count + 1;
+        n := n.next;
+    }
+    return count;
+}
+void main()
+{
+    Node n := new Node;
+    int k := len(n);
+    if (k > 0)
+    {
+        PrintInt(k) ;
+        k := k * * 2;
+    }
+}

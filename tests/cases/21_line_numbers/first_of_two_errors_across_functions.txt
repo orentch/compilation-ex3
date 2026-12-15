@@ -1,0 +1,2 @@
+void f() { int x := 1; x := nope; }
+void g() { int y := "s"; }

@@ -1,0 +1,11 @@
+class A { int x; }
+array IA = int[];
+array AA = A[];
+array IAA = IA[];
+void f0() { return; }
+int f1(int a) { return a; }
+string f2(string s) { return s; }
+A f3(A a) { return a; }
+IA f4(IA a) { return a; }
+AA f5(AA a) { return a; }
+IAA f6(IAA a, IA b, A c, string d, int e) { return a; }

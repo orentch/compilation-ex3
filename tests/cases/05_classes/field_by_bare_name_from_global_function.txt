@@ -1,0 +1,2 @@
+class A { int fieldX; }
+int f() { return fieldX; }

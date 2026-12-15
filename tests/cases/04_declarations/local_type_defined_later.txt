@@ -1,0 +1,6 @@
+void main()
+{
+    int x := 1;
+    IA a := nil;
+}
+array IA = int[];

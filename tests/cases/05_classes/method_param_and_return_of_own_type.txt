@@ -1,0 +1,6 @@
+class Node
+{
+    int v;
+    Node link(Node other) { return other; }
+    Node make() { Node n := new Node; return n; }
+}

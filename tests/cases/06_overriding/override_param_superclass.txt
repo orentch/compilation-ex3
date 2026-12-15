@@ -1,0 +1,3 @@
+class G { int x; }
+class Father extends G { int f(Father a) { return 1; } }
+class Son extends Father { int f(G a) { return 1; } }

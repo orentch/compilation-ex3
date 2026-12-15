@@ -1,0 +1,14 @@
+class A { int x; }
+array IA = int[];
+int ri() { return 1; }
+string rs() { return "s"; }
+void rv() { return; }
+
+void main()
+{
+    string s := "a";
+    if (s)
+    {
+        PrintInt(1);
+    }
+}

@@ -1,0 +1,51 @@
+class Account
+{
+    int balance;
+    string owner;
+    int deposit(int amount)
+    {
+        if (amount < 0) { return 0; }
+        balance := balance + amount;
+        return 1;
+    }
+    int withdraw(int amount)
+    {
+        if (amount > balance) { return 0; }
+        balance := balance - amount;
+        return 1;
+    }
+}
+class Savings extends Account
+{
+    int rate;
+    int withdraw(int amount) { return 0; }
+    void addInterest() { balance := balance + balance * rate / 100; }
+}
+array Accounts = Account[];
+class Bank
+{
+    Accounts accounts;
+    int count;
+    void init(int capacity) { accounts := new Account[capacity]; count := 0; }
+    void add(Account a) { accounts[count] := a; count := count + 1; }
+    int total()
+    {
+        int i := 0;
+        int sum := 0;
+        while (i < count) { sum := sum + accounts[i].balance; i := i + 1; }
+        return sum;
+    }
+}
+void main()
+{
+    Bank b := new Bank;
+    b.init(10);
+    Savings s := new Savings;
+    s.owner := "dana";
+    s.rate := 5;
+    int ok := s.deposit(100);
+    b.add(b);
+    Account plain := new Account;
+    b.add(plain);
+    PrintInt(b.total());
+}

@@ -1,0 +1,5 @@
+string name() { return "a"; }
+void main()
+{
+    int x := name();
+}

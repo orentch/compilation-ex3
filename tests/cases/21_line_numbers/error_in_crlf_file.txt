@@ -1,0 +1,7 @@
+int x := 1;
+/* comment
+   here */
+void f()
+{
+    x := "s";
+}

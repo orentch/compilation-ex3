@@ -1,0 +1,2 @@
+int x;
+array A = int[][];

@@ -1,0 +1,2 @@
+int before() { return 1; }
+class A { int f() { return before(); } }

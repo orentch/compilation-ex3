@@ -1,0 +1,6 @@
+class A
+{
+    A other;
+    int f() { return other.g(); }
+    int g() { return 1; }
+}

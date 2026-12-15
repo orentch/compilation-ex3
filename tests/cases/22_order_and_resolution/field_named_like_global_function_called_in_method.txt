@@ -1,0 +1,6 @@
+int helper() { return 1; }
+class A
+{
+    int helper;
+    int f() { return helper(); }
+}

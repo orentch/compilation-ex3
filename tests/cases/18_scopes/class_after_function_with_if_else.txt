@@ -1,0 +1,6 @@
+void f()
+{
+    if (1) { PrintInt(1); } else { PrintInt(2); }
+}
+class A { int y; }
+array IA = int[];

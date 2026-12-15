@@ -1,0 +1,5 @@
+class A
+{
+    A next := nil;
+    int x := 0;
+}

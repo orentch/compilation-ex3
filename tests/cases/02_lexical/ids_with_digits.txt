@@ -1,0 +1,6 @@
+void main()
+{
+    int x := 1;
+    string s := "a";
+    int a1b2c3 := 1; int Z9 := a1b2c3;
+}

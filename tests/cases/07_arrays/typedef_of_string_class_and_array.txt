@@ -1,0 +1,11 @@
+class Father { int i; }
+class Son extends Father { int j; }
+array IA = int[];
+array IB = int[];
+array SA = string[];
+array FA = Father[];
+array SonA = Son[];
+array IAA = IA[];
+
+array SAA = SA[];
+array FAA = FA[];

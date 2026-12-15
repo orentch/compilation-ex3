@@ -1,0 +1,3 @@
+class Father { int x; }
+class Son1 extends Father { int y; }
+class Son2 extends Father { string y; }

@@ -1,0 +1,10 @@
+class A
+{
+    int x;
+    int f(A other) { return 1; }
+}
+void main()
+{
+    A a := new A;
+    int r := a.f(nil);
+}

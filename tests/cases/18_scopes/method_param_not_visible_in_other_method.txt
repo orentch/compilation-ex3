@@ -1,0 +1,5 @@
+class A
+{
+    void f(int secret) { PrintInt(secret); }
+    void g() { PrintInt(secret); }
+}

@@ -49,6 +49,13 @@ public class AstExpVarSubscript extends AstExpVar
 			throwError();
 		}
 
+		/* a constant subscript must be greater than or equal to 0 */
+		Integer constIdx = subscript.constValue();
+		if (constIdx != null && constIdx < 0)
+		{
+			throwError();
+		}
+
 		return ((TypeArray) varType).elementType;
 	}
 }

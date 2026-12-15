@@ -1,0 +1,6 @@
+// comment with crlf
+void main()
+{
+    // another one
+    PrintInt(1);
+}

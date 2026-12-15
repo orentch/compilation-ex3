@@ -1,0 +1,2 @@
+int x := 5;
+class A { string x; }

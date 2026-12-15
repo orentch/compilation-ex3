@@ -1,0 +1,7 @@
+void main()
+{
+    int x := 1;
+    string s := "a";
+    /* line one
+line two, bad */
+}

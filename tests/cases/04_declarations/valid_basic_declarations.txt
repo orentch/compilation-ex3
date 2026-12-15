@@ -1,0 +1,14 @@
+int a;
+int b := 5;
+int c := -5;
+string d;
+string e := "hello";
+class A { int x; }
+A f;
+A g := nil;
+A h := new A;
+array IA = int[];
+IA i;
+IA j := nil;
+IA k := new int[10];
+void main() { PrintInt(b); }

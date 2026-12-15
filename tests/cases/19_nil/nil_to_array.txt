@@ -1,0 +1,11 @@
+class A { int x; }
+array IA = int[];
+int takeInt(int a) { return a; }
+void main()
+{
+    A a := new A;
+    IA arr := new int[2];
+    int i := 1;
+    string s := "s";
+    arr := nil;
+}

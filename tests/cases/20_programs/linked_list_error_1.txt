@@ -1,0 +1,46 @@
+class Node
+{
+    int value;
+    Node next;
+    int sum()
+    {
+        if (next = nil)
+        {
+            return value;
+        }
+        return value + next.sum();
+    }
+}
+class List
+{
+    Node head;
+    int size;
+    void push(int v)
+    {
+        Node n := new Node;
+        n.value := "v";
+        n.next := head;
+        head := n;
+        size := size + 1;
+    }
+    int total()
+    {
+        if (head = nil)
+        {
+            return 0;
+        }
+        return head.sum();
+    }
+}
+void main()
+{
+    List l := new List;
+    int i := 0;
+    while (i < 10)
+    {
+        l.push(i * i);
+        i := i + 1;
+    }
+    PrintInt(l.total());
+    PrintInt(l.size);
+}

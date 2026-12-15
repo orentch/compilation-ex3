@@ -1,0 +1,8 @@
+array Row = int[];
+array Mat = Row[];
+array Cube = Mat[];
+void main()
+{
+    Cube c := new Mat[2];
+    c[0][0] := new Row[2];
+}

@@ -1,0 +1,18 @@
+string repeat(string s, int n)
+{
+    string result := "";
+    int i := 0;
+    while (i < n)
+    {
+        result := result + s;
+        i := i + 1;
+    }
+    return result;
+}
+int isEmpty(string s) { return s = ""; }
+void main()
+{
+    string greeting := repeat("ab", 3);
+    if (isEmpty(greeting) = 0) { PrintString(greeting); }
+    int ok := greeting = "ababab" and 1;
+}

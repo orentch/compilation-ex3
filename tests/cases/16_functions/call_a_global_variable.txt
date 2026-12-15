@@ -1,0 +1,5 @@
+int g := 3;
+void main()
+{
+    int x := g();
+}

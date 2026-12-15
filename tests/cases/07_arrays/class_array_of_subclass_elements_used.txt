@@ -1,0 +1,23 @@
+class Father { int i; }
+class Son extends Father { int j; }
+array IA = int[];
+array IB = int[];
+array SA = string[];
+array FA = Father[];
+array SonA = Son[];
+array IAA = IA[];
+
+int total(FA arr, int n)
+{
+    int i := 0;
+    int t := 0;
+    while (i < n) { t := t + arr[i].i; i := i + 1; }
+    return t;
+}
+void main()
+{
+    FA fa := new Father[2];
+    fa[0] := new Son;
+    fa[1] := new Father;
+    PrintInt(total(fa, 2));
+}

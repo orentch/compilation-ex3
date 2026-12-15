@@ -1,0 +1,2 @@
+int x;
+void PrintInt(int i) { return; }

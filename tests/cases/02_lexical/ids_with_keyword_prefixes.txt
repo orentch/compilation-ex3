@@ -1,0 +1,6 @@
+void main()
+{
+    int x := 1;
+    string s := "a";
+    int android := 1; int order := 2; int iff := 3; int classes := 4; int newx := 5; int nilly := 6; int returned := 7; int voidy := 8; int arrays := 9; int extendsx := 10; int whiles := 11; int elsewhere := 12; int strings := 13; int ints := 14;
+}

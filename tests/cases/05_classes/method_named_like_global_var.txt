@@ -1,0 +1,2 @@
+int v := 5;
+class A { string v() { return "a"; } }

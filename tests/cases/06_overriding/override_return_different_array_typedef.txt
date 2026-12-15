@@ -1,0 +1,4 @@
+array IA = int[];
+array IB = int[];
+class Father { IA f() { return nil; } }
+class Son extends Father { IB f() { return nil; } }

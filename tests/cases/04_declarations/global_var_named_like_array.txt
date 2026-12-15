@@ -1,0 +1,2 @@
+array A = int[];
+string A;

@@ -1,0 +1,2 @@
+int x;
+class A extends PrintInt { int y; }

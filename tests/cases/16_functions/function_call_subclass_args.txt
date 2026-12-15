@@ -1,0 +1,12 @@
+class Father { int x; }
+class Son extends Father { int y; }
+class GrandSon extends Son { int z; }
+int f(Father a, Son b) { return a.x + b.y; }
+void main()
+{
+    GrandSon g := new GrandSon;
+    int r := f(g, g);
+    r := f(nil, nil);
+    Son s := new Son;
+    r := f(s, g);
+}

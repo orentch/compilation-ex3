@@ -1,0 +1,6 @@
+int foo() { return 1; }
+class Father { string foo() { return "a"; } }
+class Son extends Father
+{
+    void g() { int s := foo(); }
+}

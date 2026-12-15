@@ -1,0 +1,8 @@
+class Father { Father self() { return nil; } }
+class Son extends Father { int j; }
+void main()
+{
+    Son s := new Son;
+    Father f := s.self();
+    Son t := s.self();
+}

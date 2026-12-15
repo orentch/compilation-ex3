@@ -1,0 +1,9 @@
+class A
+{
+    void f() { int secret := 1; }
+}
+void main()
+{
+    A a := new A;
+    PrintInt(a.secret);
+}

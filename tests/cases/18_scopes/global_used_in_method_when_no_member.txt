@@ -1,0 +1,6 @@
+int counter := 0;
+class A
+{
+    int x;
+    void f() { counter := counter + x; }
+}

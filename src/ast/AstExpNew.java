@@ -42,6 +42,12 @@ public class AstExpNew extends AstExp
 		{
 			throwError();
 		}
+		/* a constant size must be greater than 0 */
+		Integer constSize = size.constValue();
+		if (constSize != null && constSize <= 0)
+		{
+			throwError();
+		}
 		return new TypeArray(null, t);
 	}
 }

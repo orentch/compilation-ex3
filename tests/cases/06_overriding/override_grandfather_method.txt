@@ -1,0 +1,3 @@
+class G { int f(int a) { return a; } }
+class F extends G { int y; }
+class S extends F { int f(int b) { return b; } }

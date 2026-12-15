@@ -1,0 +1,2 @@
+int x;
+class if { int y; }

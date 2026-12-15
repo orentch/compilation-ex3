@@ -1,0 +1,6 @@
+void g() { return; }
+void f()
+{
+    int x := 1;
+    return g();
+}

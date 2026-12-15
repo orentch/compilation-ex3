@@ -1,0 +1,6 @@
+void nothing() { return; }
+void main()
+{
+    int x := 1;
+    PrintInt(nothing());
+}

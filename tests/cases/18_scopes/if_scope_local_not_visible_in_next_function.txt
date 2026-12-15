@@ -1,0 +1,5 @@
+void f()
+{
+    if (1) { int leak := 1; }
+}
+int h() { return leak; }

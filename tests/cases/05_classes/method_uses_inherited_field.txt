@@ -1,0 +1,5 @@
+class Father { int x; string s; }
+class Son extends Father
+{
+    void f() { x := 5; s := "b"; PrintInt(x); }
+}

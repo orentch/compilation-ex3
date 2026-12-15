@@ -1,0 +1,6 @@
+class A
+{
+    int early;
+    A other;
+    int f() { return other.early + other.f(); }
+}

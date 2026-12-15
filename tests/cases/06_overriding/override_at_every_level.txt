@@ -1,0 +1,8 @@
+class G { int f() { return 1; } }
+class F extends G { int f() { return 2; } }
+class S extends F { int f() { return 3; } }
+void main()
+{
+    G g := new S;
+    PrintInt(g.f());
+}
